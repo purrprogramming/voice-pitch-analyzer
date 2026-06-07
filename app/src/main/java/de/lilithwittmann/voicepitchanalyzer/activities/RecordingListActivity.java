@@ -71,25 +71,19 @@ public class RecordingListActivity extends AppCompatActivity implements Recordin
         // Handle action bar item clicks here. The action bar will
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
-        switch (item.getItemId()) {
-            case R.id.action_record: {
-                startActivity(new Intent(this, RecordingActivity.class));
-                return true;
-            }
-
-            case R.id.action_progress:
-            {
-                startActivity(new Intent(this, ProgressActivity.class));
+        int id = item.getItemId();
+        if (id == R.id.action_record) {
+            startActivity(new Intent(this, RecordingActivity.class));
+            return true;
+        } else if (id == R.id.action_progress) {
+            startActivity(new Intent(this, ProgressActivity.class));
 //                this.getSupportFragmentManager().beginTransaction()
 //                        .add(R.id.container, new ProgressFragment())
 //                        .commit();
-                return true;
-            }
-
-            case R.id.action_about: {
-                startActivity(new Intent(this, AboutActivity.class));
-                return true;
-            }
+            return true;
+        } else if (id == R.id.action_about) {
+            startActivity(new Intent(this, AboutActivity.class));
+            return true;
         }
 
         return super.onOptionsItemSelected(item);

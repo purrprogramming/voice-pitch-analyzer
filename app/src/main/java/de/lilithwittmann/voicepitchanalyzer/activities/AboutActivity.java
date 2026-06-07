@@ -32,18 +32,17 @@ public class AboutActivity extends AppCompatActivity
     @Override
     public boolean onOptionsItemSelected(MenuItem item)
     {
-        switch (item.getItemId())
+        int id = item.getItemId();
+        if (id == android.R.id.home)
         {
-            case android.R.id.home:
-            {
-                Log.i(LOG_TAG, "back pressed");
-                this.onBackPressed();
-            }
-
-            case R.id.action_record:
-            {
-                startActivity(new Intent(this, RecordingActivity.class));
-            }
+            Log.i(LOG_TAG, "back pressed");
+            this.onBackPressed();
+            return true;
+        }
+        else if (id == R.id.action_record)
+        {
+            startActivity(new Intent(this, RecordingActivity.class));
+            return true;
         }
 
         return super.onOptionsItemSelected(item);
